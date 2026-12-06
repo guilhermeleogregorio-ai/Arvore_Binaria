@@ -80,3 +80,57 @@ int criar_arvore(t_binary_tree **raiz, char *texto) {
     *raiz = nova;
     return 1;
 }
+
+// imprime o valor, com espaco antes se nao for o primeiro
+void imprimir_valor(char valor, int *impressos) {
+    if (*impressos > 0) {
+        printf(" ");
+    }
+    printf("%c", valor);
+    (*impressos)++;
+}
+
+void visitar_pre_ordem(t_binary_tree *no, int *impressos) {
+    if (no == NULL) {
+        return;
+    }
+    imprimir_valor(no->valor, impressos);
+    visitar_pre_ordem(no->esquerda, impressos);
+    visitar_pre_ordem(no->direita, impressos);
+}
+
+void visitar_em_ordem(t_binary_tree *no, int *impressos) {
+    if (no == NULL) {
+        return;
+    }
+    visitar_em_ordem(no->esquerda, impressos);
+    imprimir_valor(no->valor, impressos);
+    visitar_em_ordem(no->direita, impressos);
+}
+
+void visitar_pos_ordem(t_binary_tree *no, int *impressos) {
+    if (no == NULL) {
+        return;
+    }
+    visitar_pos_ordem(no->esquerda, impressos);
+    visitar_pos_ordem(no->direita, impressos);
+    imprimir_valor(no->valor, impressos);
+}
+
+void imprimir_pre_ordem(t_binary_tree *raiz) {
+    int impressos = 0;
+    visitar_pre_ordem(raiz, &impressos);
+    printf("\n");
+}
+
+void imprimir_em_ordem(t_binary_tree *raiz) {
+    int impressos = 0;
+    visitar_em_ordem(raiz, &impressos);
+    printf("\n");
+}
+
+void imprimir_pos_ordem(t_binary_tree *raiz) {
+    int impressos = 0;
+    visitar_pos_ordem(raiz, &impressos);
+    printf("\n");
+}
