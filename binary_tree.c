@@ -150,3 +150,28 @@ void imprimir_nivel(t_binary_tree *no, int nivel) {
 void imprimir_arvore(t_binary_tree *raiz) {
     imprimir_nivel(raiz, 0);
 }
+
+t_binary_tree *buscar_no(t_binary_tree *raiz, char valor) {
+    if (raiz == NULL || raiz->valor == valor) {
+        return raiz;
+    }
+    t_binary_tree *achado = buscar_no(raiz->esquerda, valor);
+    if (achado != NULL) {
+        return achado;
+    }
+    return buscar_no(raiz->direita, valor);
+}
+
+// altura de uma folha e 0
+int altura(t_binary_tree *no) {
+    if (no == NULL) {
+        return -1;
+    }
+    int altura_esquerda = altura(no->esquerda);
+    int altura_direita = altura(no->direita);
+
+    if (altura_esquerda > altura_direita) {
+        return altura_esquerda + 1;
+    }
+    return altura_direita + 1;
+}

@@ -28,6 +28,16 @@ int separar_linha(char *linha, char *comando, char *argumento) {
     return 1;
 }
 
+void mostrar_altura(t_binary_tree *raiz, char valor) {
+    t_binary_tree *no = buscar_no(raiz, valor);
+
+    if (no == NULL) {
+        printf("invalid\n");
+    } else {
+        printf("%d\n", altura(no));
+    }
+}
+
 int executar_comando(t_binary_tree **raiz, char *comando, char *argumento) {
     if (strcmp(comando, "create") == 0) {
         if (!criar_arvore(raiz, argumento)) {
@@ -41,11 +51,14 @@ int executar_comando(t_binary_tree **raiz, char *comando, char *argumento) {
         imprimir_pos_ordem(*raiz);
     }else if (strcmp(comando, "print") == 0) {
         imprimir_arvore(*raiz);
+    }else if (strcmp(comando, "height") == 0) {
+        mostrar_altura(*raiz, argumento[0]);
     }else if (strcmp(comando, "exit") == 0) {
         return 0;
     }
     return 1;
 }
+
 
 int main() {
     t_binary_tree *raiz = NULL;
