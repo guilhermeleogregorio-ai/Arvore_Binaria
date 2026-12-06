@@ -1,0 +1,57 @@
+// Trabalho Pratico 05 - Arvore Binaria
+#include <stdio.h>
+#include <string.h>
+#include "binary_tree.h"
+
+#define TAM_LINHA 50000
+#define TAM_COMANDO 20
+
+// tira espacos, tabs e quebras de linha do texto
+void limpar_texto(char *texto) {
+    int j = 0;
+    for (int i = 0; texto[i] != '\0'; i++) {
+        if (texto[i] != ' ' && texto[i] != '\t' && texto[i] != '\r') {
+            texto[j] = texto[i];
+            j++;
+        }
+    }
+    texto[j] = '\0';
+}
+
+// separa a linha em comando e argumento, retorna 0 se a linha esta vazia
+int separar_linha(char *linha, char *comando, char *argumento) {
+    argumento[0] = '\0';
+    if (sscanf(linha, "%19s %[^\n]", comando, argumento) < 1) {
+        return 0;
+    }
+    limpar_texto(argumento);
+    return 1;
+}
+
+int executar_comando(t_binary_tree **raiz, char *comando, char *argumento) {
+    if (strcmp(comando, "create") == 0) {
+        if (!criar_arvore(raiz, argumento)) {
+            printf("invalid\n");
+        }
+    } else if (strcmp(comando, "exit") == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+int main() {
+    t_binary_tree *raiz = NULL;
+    char linha[TAM_LINHA];
+    char argumento[TAM_LINHA];
+    char comando[TAM_COMANDO];
+    int continuar = 1;
+
+    while (continuar && fgets(linha, TAM_LINHA, stdin) != NULL) {
+        if (separar_linha(linha, comando, argumento)) {
+            continuar = executar_comando(&raiz, comando, argumento);
+        }
+    }
+
+    destruir_arvore(raiz);
+    return 0;
+}
