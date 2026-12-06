@@ -39,18 +39,9 @@ int executar_comando(t_binary_tree **raiz, char *comando, char *argumento) {
         imprimir_em_ordem(*raiz);
     } else if (strcmp(comando, "post") == 0) {
         imprimir_pos_ordem(*raiz);
-    } else if (strcmp(comando, "exit") == 0) {
-        return 0;
-    }
-    return 1;
-}
-
-int executar_comando(t_binary_tree **raiz, char *comando, char *argumento) {
-    if (strcmp(comando, "create") == 0) {
-        if (!criar_arvore(raiz, argumento)) {
-            printf("invalid\n");
-        }
-    } else if (strcmp(comando, "exit") == 0) {
+    }else if (strcmp(comando, "print") == 0) {
+        imprimir_arvore(*raiz);
+    }else if (strcmp(comando, "exit") == 0) {
         return 0;
     }
     return 1;

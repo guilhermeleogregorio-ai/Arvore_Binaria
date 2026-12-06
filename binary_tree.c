@@ -134,3 +134,19 @@ void imprimir_pos_ordem(t_binary_tree *raiz) {
     visitar_pos_ordem(raiz, &impressos);
     printf("\n");
 }
+
+void imprimir_nivel(t_binary_tree *no, int nivel) {
+    if (no == NULL) {
+        return;
+    }
+    imprimir_nivel(no->direita, nivel + 1);
+    for (int i = 0; i < nivel * ESPACOS_POR_NIVEL; i++) {
+        printf(" ");
+    }
+    printf("%c\n", no->valor);
+    imprimir_nivel(no->esquerda, nivel + 1);
+}
+
+void imprimir_arvore(t_binary_tree *raiz) {
+    imprimir_nivel(raiz, 0);
+}

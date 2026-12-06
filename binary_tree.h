@@ -12,6 +12,6 @@ void destruir_arvore(t_binary_tree *raiz);
 void imprimir_pre_ordem(t_binary_tree *raiz);
 void imprimir_em_ordem(t_binary_tree *raiz);
 void imprimir_pos_ordem(t_binary_tree *raiz);
-
+void imprimir_arvore(t_binary_tree *raiz);
 
 #endif
